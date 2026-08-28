@@ -36,7 +36,7 @@ final class StatsPlaceholder extends Expansion {
             return '';
         }
 
-        $stats = $this->plugin->getPlayerStatsManager()->get($player->getName());
+        $stats = $this->plugin->get($player->getName());
 
         return match($identifier) {
             'kills' => (string) $stats->kills,

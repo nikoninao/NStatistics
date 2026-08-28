@@ -10,16 +10,27 @@ use NetherByte\PlaceholderAPI\PlaceholderAPI;
 use pocketmine\plugin\PluginBase;
 
 use statistics\command\StatsCommand;
+use statistics\event\subscribe\StatsSubscriber;
 use statistics\manager\PlayerStatsManager;
 use statistics\placeholder\StatsPlaceholderProvider;
 use statistics\provider\factory\ProviderFactory;
+use statistics\provider\manager\ProviderDataManager;
 use statistics\provider\StatsProvider;
 use statistics\listener\EventListener;
 
 final class Statistics extends PluginBase {
 
-    protected StatsProvider $provider;
-    protected PlayerStatsManager $playerStatsManager;
+    protected StatsProvider $provider {
+        get {
+            return $this->provider;
+        }
+    }
+    public PlayerStatsManager $playerStatsManager {
+        get {
+            return $this->playerStatsManager;
+        }
+    }
+    protected ProviderDataManager $providerDataManager;
 
     /**
      * @throws HookAlreadyRegistered
@@ -34,8 +45,9 @@ final class Statistics extends PluginBase {
     }
 
     private function loadProvider(): void {
-        $this->provider = ProviderFactory::create(
-            $this->getConfig()->get('provider', 'yaml'),
+        $provider_factory = new ProviderFactory();
+        $provider_factory->create(
+            $this->getConfig()->get("provider"),
             $this->getDataFolder(),
         );
     }
@@ -53,7 +65,8 @@ final class Statistics extends PluginBase {
     }
 
     private function loadManagers(): void {
-        $this->playerStatsManager = new PlayerStatsManager($this->getProvider());
+        $this->playerStatsManager = new PlayerStatsManager($this->provider);
+        $this->providerDataManager = new ProviderDataManager($this);
     }
 
     /**
@@ -71,17 +84,9 @@ final class Statistics extends PluginBase {
 
     private function loadListeners(): void {
         $this->getServer()->getPluginManager()->registerEvents(
-            new EventListener($this->getPlayerStatsManager()),
+            new EventListener($this->playerStatsManager),
             $this,
         );
-    }
-
-    public function getProvider(): StatsProvider {
-        return $this->provider;
-    }
-
-    public function getPlayerStatsManager(): PlayerStatsManager {
-        return $this->playerStatsManager;
     }
 
     public function getMessage(string $key, array $replacements = []): string {
