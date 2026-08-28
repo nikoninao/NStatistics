@@ -6,8 +6,10 @@ namespace statistics\provider;
 
 use pocketmine\utils\Config;
 use statistics\model\PlayerStats;
+use statistics\provider\exception\NullDataException;
+use statistics\provider\manager\ProviderDataManager;
 
-class YamlProvider implements StatsProvider {
+class YamlProvider extends ProviderDataManager implements StatsProvider {
 
     private Config $config;
 
@@ -15,24 +17,19 @@ class YamlProvider implements StatsProvider {
         $this->config = new Config($folder . "stats.yml", Config::YAML);
     }
 
+    /**
+     * @throws NullDataException
+     */
     public function load(string $player): PlayerStats{
         $data = $this->config->get(strtolower($player), []);
-
-        return new PlayerStats(
-            $data["kills"] ?? 0,
-            $data["deaths"] ?? 0,
-        );
+        return $this->prepare($data);
     }
 
     /**
      * @throws \JsonException
      */
     public function save(string $player, PlayerStats $stats): void{
-        $this->config->set(strtolower($player), [
-            "kills" => $stats->kills,
-            "deaths" => $stats->deaths,
-        ]);
-
+        $this->config->set(strtolower($player), $this->to_array($stats));
         $this->config->save();
     }
 

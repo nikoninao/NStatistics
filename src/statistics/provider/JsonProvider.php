@@ -6,33 +6,30 @@ namespace statistics\provider;
 
 use pocketmine\utils\Config;
 use statistics\model\PlayerStats;
+use statistics\provider\exception\NullDataException;
+use statistics\provider\manager\ProviderDataManager;
 
-class JsonProvider implements StatsProvider {
+class JsonProvider extends ProviderDataManager implements StatsProvider {
 
     private Config $config;
 
-    public function __construct(string $folder){
+    public function __construct(string $folder) {
         $this->config = new Config($folder . "stats.json", Config::JSON);
     }
 
+    /**
+     * @throws NullDataException
+     */
     public function load(string $player): PlayerStats{
         $data = $this->config->get(strtolower($player), []);
-
-        return new PlayerStats(
-            $data["kills"] ?? 0,
-            $data["deaths"] ?? 0,
-        );
+        return $this->prepare($data);
     }
 
     /**
      * @throws \JsonException
      */
     public function save(string $player, PlayerStats $stats): void{
-        $this->config->set(strtolower($player), [
-            "kills" => $stats->kills,
-            "deaths" => $stats->deaths,
-        ]);
-
+        $this->config->set(strtolower($player), $this->to_array($stats));
         $this->config->save();
     }
 

@@ -41,7 +41,7 @@ class StatsCommand extends BaseCommand {
         $targetName = $args['player'] ?? $sender->getName();
         $type = $args['type'] ?? null;
 
-        $stats = $plugin->getPlayerStatsManager()->get($targetName);
+        $stats = $plugin->playerStatsManager->get($targetName);
         if ($stats === null) {
             $sender->sendMessage($plugin->getMessage('player-not-found', ['player' => $targetName]));
         }
