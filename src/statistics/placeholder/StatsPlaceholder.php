@@ -1,11 +1,29 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\placeholder;
 
 use NetherByte\PlaceholderAPI\expansion\Expansion;
 use pocketmine\player\Player;
+use statistics\exception\PlayerNotFoundInCacheException;
 use statistics\Statistics;
 
 final class StatsPlaceholder extends Expansion {
@@ -31,17 +49,21 @@ final class StatsPlaceholder extends Expansion {
         return 'Provides statistics placeholders';
     }
 
+    /**
+     * @throws PlayerNotFoundInCacheException
+     */
     public function onRequest(string $identifier, ?Player $player): ?string {
         if ($player === null) {
             return '';
         }
 
-        $stats = $this->plugin->get($player->getName());
+        $stats = $this->plugin->getPStatsManager()->get($player->getName());
 
         return match($identifier) {
             'kills' => (string) $stats->kills,
             'deaths' => (string) $stats->deaths,
-            default => null
+            'blockPlaced' => (string) $stats->blockPlaced,
+            default => null,
         };
     }
 }

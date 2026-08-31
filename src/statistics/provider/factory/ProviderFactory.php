@@ -1,5 +1,22 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\provider\factory;
@@ -9,12 +26,11 @@ use statistics\provider\JsonProvider;
 use statistics\provider\SqliteProvider;
 use statistics\provider\StatsProvider;
 use statistics\provider\YamlProvider;
-use statistics\Statistics;
 
 class ProviderFactory {
 
     /** @var array<string, class-string<StatsProvider>> */
-    private array $providers = [];
+    private array $providers;
 
     public function __construct() {
         $this->providers = [

@@ -1,5 +1,22 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics;
@@ -10,7 +27,7 @@ use NetherByte\PlaceholderAPI\PlaceholderAPI;
 use pocketmine\plugin\PluginBase;
 
 use statistics\command\StatsCommand;
-use statistics\event\subscribe\StatsSubscriber;
+use statistics\command\StatsFormCommand;
 use statistics\manager\PlayerStatsManager;
 use statistics\placeholder\StatsPlaceholderProvider;
 use statistics\provider\factory\ProviderFactory;
@@ -20,17 +37,13 @@ use statistics\listener\EventListener;
 
 final class Statistics extends PluginBase {
 
-    protected StatsProvider $provider {
-        get {
-            return $this->provider;
-        }
-    }
-    public PlayerStatsManager $playerStatsManager {
-        get {
-            return $this->playerStatsManager;
-        }
-    }
+    protected StatsProvider $statsProvider;
+
+    public PlayerStatsManager $playerStatsManager;
+
     protected ProviderDataManager $providerDataManager;
+
+    protected StatsProvider $provider;
 
     /**
      * @throws HookAlreadyRegistered
@@ -45,11 +58,15 @@ final class Statistics extends PluginBase {
     }
 
     private function loadProvider(): void {
-        $provider_factory = new ProviderFactory();
-        $provider_factory->create(
-            $this->getConfig()->get("provider"),
-            $this->getDataFolder(),
-        );
+        try {
+            $provider_factory = new ProviderFactory();
+            $this->provider = $provider_factory->create(
+                $this->getConfig()->get("provider"),
+                $this->getDataFolder(),
+            );
+        } catch (\Exception $exception) {
+            $this->getLogger()->error($exception->getMessage());
+        }
     }
 
     private function loadPlaceholders(): void {
@@ -66,6 +83,7 @@ final class Statistics extends PluginBase {
 
     private function loadManagers(): void {
         $this->playerStatsManager = new PlayerStatsManager($this->provider);
+
         $this->providerDataManager = new ProviderDataManager($this);
     }
 
@@ -79,6 +97,10 @@ final class Statistics extends PluginBase {
         $this->getServer()->getCommandMap()->register(
             'statistics',
             new StatsCommand($this),
+        );
+        $this->getServer()->getCommandMap()->register(
+            'statistics',
+            new StatsFormCommand($this),
         );
     }
 
@@ -97,4 +119,15 @@ final class Statistics extends PluginBase {
         return $message;
     }
 
+    public function getPStatsManager(): PlayerStatsManager {
+        return $this->playerStatsManager;
+    }
+
+    public function getProviderDataManager(): ProviderDataManager {
+        return $this->providerDataManager;
+    }
+
+    public function onDisable(): void {
+        unset ($this->provider);
+    }
 }

@@ -1,5 +1,22 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\command;
@@ -72,6 +89,5 @@ class StatsCommand extends BaseCommand {
     }
 
     public function getPermission() {
-        // TODO: Implement getPermission() method.
     }
 }

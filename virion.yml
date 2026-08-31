@@ -6,3 +6,4 @@ api: 5.0.0
 virions:
   - CortexPE\Commando\Commando
   - muqsit\SimplePacketHandler\SimplePacketHandler
+  - jojoe77777\FormAPI

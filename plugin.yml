@@ -1,7 +1,7 @@
 name: Statistics
 main: statistics\Statistics
 api: 5.0.0
-version: 1.0.0
+version: 1.0.1-beta
 author: NikoNinao
 website: https://github.com/nikoninao
 depend:

@@ -1,5 +1,22 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\provider;
@@ -22,6 +39,7 @@ class JsonProvider extends ProviderDataManager implements StatsProvider {
      */
     public function load(string $player): PlayerStats{
         $data = $this->config->get(strtolower($player), []);
+        $data['nickname'] = $player;
         return $this->prepare($data);
     }
 

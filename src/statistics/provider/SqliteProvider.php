@@ -1,5 +1,22 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\provider;
@@ -15,9 +32,13 @@ class SqliteProvider extends ProviderDataManager implements StatsProvider {
     private SQLite3 $db;
 
     public function __construct(string $folder) {
-        $path = $folder . 'stats.db';
-        $this->db = new SQLite3($path);
+        try {
+            $path = $folder . 'stats.db';
+            $this->db = new SQLite3($path);
+        } catch (\Exception $e) {}
+    }
 
+    private function init(): void {
         $columns = [];
         foreach ($this->getDataToInit() as $name => $type) {
             $sqlType = match ($type) {
@@ -53,6 +74,7 @@ class SqliteProvider extends ProviderDataManager implements StatsProvider {
         if ($row === false) {
             throw new NotFoundUserException($player);
         }
+        $row['nickname'] = $player;
         return $this->prepare($row);
     }
 

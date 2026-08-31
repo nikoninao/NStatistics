@@ -1,12 +1,28 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\provider\manager;
 
 use statistics\model\PlayerStats;
 use statistics\provider\exception\NullDataException;
-use statistics\Statistics;
 
 class ProviderDataManager {
 
@@ -18,8 +34,11 @@ class ProviderDataManager {
             throw new NulldataException();
         }
         return new PlayerStats(
+            $data['nickname'],
             $data['kills'] ?? 0,
             $data['deaths'] ?? 0,
+            $data['blockPlaced'] ?? 0,
+            $data['blockBroken'] ?? 0,
         );
     }
 
@@ -28,6 +47,8 @@ class ProviderDataManager {
         [
             'kills' => $data->kills ?? 0,
             'deaths' => $data->deaths ?? 0,
+            'blockPlaced' => $data->blockPlaced ?? 0,
+            'blockBroken' => $data->blockBroken ?? 0,
         ];
     }
 
@@ -36,6 +57,8 @@ class ProviderDataManager {
         [
             'kills' => 'integer',
             'deaths' => 'integer',
+            'blockPlaced' => 'integer',
+            'blockBroken' => 'integer',
         ];
     }
 }

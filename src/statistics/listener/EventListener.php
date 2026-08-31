@@ -1,19 +1,37 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\listener;
 
-use pocketmine\event\EventPriority;
+use pocketmine\event\block\BlockBreakEvent;
+use pocketmine\event\block\BlockPlaceEvent;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerJoinEvent;
 use pocketmine\event\player\PlayerDeathEvent;
 use pocketmine\event\entity\EntityDamageByEntityEvent;
 use pocketmine\player\Player;
-use pocketmine\Server;
 use statistics\event\PlayerStatsLoadEvent;
 use statistics\manager\PlayerStatsManager;
-use statistics\Statistics;
+
+# это еще перепишу страхово выглядит
 
 final readonly class EventListener implements Listener {
 
@@ -28,9 +46,18 @@ final readonly class EventListener implements Listener {
      */
     public function onJoin(PlayerJoinEvent $event): void {
         $name = $event->getPlayer()->getName();
+
+        $event = new PlayerStatsLoadEvent($event->getPlayer(), []);
+        $event->call();
+
         $this->stats->load($name);
     }
 
+    /**
+     * @param PlayerDeathEvent $event
+     * @return void
+     * @priority NORMAL
+     */
     public function onDeath(PlayerDeathEvent $event): void {
         $victim = $event->getEntity();
         if (!$victim instanceof Player) return;
@@ -46,5 +73,15 @@ final readonly class EventListener implements Listener {
 
         $this->stats->addKill($killer->getName());
         $this->stats->save($killer->getName());
+    }
+
+    public function onBreak(BlockBreakEvent $event): void {
+        $player = $event->getPlayer();
+        $this->stats->addBlockBroken($player->getName());
+    }
+
+    public function onPlace(BlockPlaceEvent $event): void {
+        $player = $event->getPlayer();
+        $this->stats->addBlockPlaced($player->getName());
     }
 }

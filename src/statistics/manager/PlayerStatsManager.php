@@ -1,9 +1,27 @@
 <?php
 
+/**
+ *
+ *
+ * ╭━╮╱╭╮╭╮╱╱╱╱╭╮
+ * ┃┃╰╮┃┃┃┃╱╱╱╱┃┃
+ * ┃╭╮╰╯┣┫┃╭┳━━┫┃╭━━┳╮╱╭┳━━┳━━╮
+ * ┃┃╰╮┃┣┫╰╯┫╭╮┃┃┃╭╮┃┃╱┃┃┃━┫┃━┫
+ * ┃┃╱┃┃┃┃╭╮┫╰╯┃╰┫╭╮┃╰━╯┃┃━┫┃━┫
+ * ╰╯╱╰━┻┻╯╰┻━━┻━┻╯╰┻━╮╭┻━━┻━━╯
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╭━╯┃
+ * ╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╱╰━━╯
+ *
+ * Автор сия чуда
+ * t.me/Nxklyee
+ *
+ */
+
 declare(strict_types=1);
 
 namespace statistics\manager;
 
+use statistics\exception\PlayerNotFoundInCacheException;
 use statistics\model\PlayerStats;
 use statistics\provider\StatsProvider;
 
@@ -22,8 +40,16 @@ class PlayerStatsManager {
         $this->cache[$player] = $this->provider->load($player);
     }
 
-    public function get(string $player): ?PlayerStats {
-        return $this->cache[$player] ?? null;
+    /**
+     * @param string $player
+     * @return PlayerStats
+     * @throws PlayerNotFoundInCacheException
+     */
+    public function get(string $player): PlayerStats {
+        if (!isset($this->cache[$player])) {
+            throw new PlayerNotFoundInCacheException('Player '. $player . ' not found in cache');
+        }
+        return $this->cache[$player];
     }
 
     public function save(string $player): void {
@@ -54,6 +80,28 @@ class PlayerStatsManager {
      */
     public function addKill(string $player): void{
         $this->cache[$player]->kills++;
+    }
+
+    /**
+     * @param string $player
+     * @return void
+     *
+     * then player block breaking
+     *  add unit in cache
+     */
+    public function addBlockPlaced(string $player): void {
+        $this->cache[$player]->blockPlaced++;
+    }
+
+    /**
+     * @param string $player
+     * @return void
+     *
+     * then player block placing
+     * add unit in cache
+     */
+    public function addBlockBroken(string $player): void {
+        $this->cache[$player]->blockBroken++;
     }
 
 }
